@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JS-21 Vehicle Class</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <h1>Vehicle Dashboard</h1>
+
+    <h2 id="vehicleName"></h2>
+
+    <!-- Speed Display -->
+    <div id="speed" class="speed red">0.0</div>
+
+    <!-- Control Buttons -->
+    <div class="controls">
+        <button onclick="vehicle.start()">START</button>
+
+        <button 
+            onmousedown="vehicle.accelerate()" 
+            onmouseup="vehicle.stopAcceleration()"
+            onmouseleave="vehicle.stopAcceleration()">
+            ACCELERATE
+        </button>
+
+        <button 
+            onmousedown="vehicle.brake()" 
+            onmouseup="vehicle.stopBraking()"
+            onmouseleave="vehicle.stopBraking()">
+            BRAKE
+        </button>
+
+        <button onclick="vehicle.stop()">STOP</button>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

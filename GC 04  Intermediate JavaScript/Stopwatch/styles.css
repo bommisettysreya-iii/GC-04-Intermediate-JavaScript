@@ -1,0 +1,31 @@
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background-color: #f2f2f2;
+    margin-top: 100px;
+}
+
+/* Intro text */
+.intro-text {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* Stopwatch container */
+.stopwatch-container {
+    display: none;
+}
+
+/* Time display */
+#time {
+    font-size: 60px;
+    margin-bottom: 20px;
+}
+
+/* Buttons */
+.buttons button {
+    padding: 10px 25px;
+    margin: 5px;
+    font-size: 16px;
+    cursor: pointer;
+}

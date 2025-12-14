@@ -1,0 +1,27 @@
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background-color: #f4f4f4;
+    margin-top: 50px;
+}
+
+.speed {
+    font-size: 60px;
+    font-weight: bold;
+    margin: 20px;
+}
+
+.red {
+    color: red;
+}
+
+.green {
+    color: green;
+}
+
+.controls button {
+    padding: 12px 25px;
+    margin: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}

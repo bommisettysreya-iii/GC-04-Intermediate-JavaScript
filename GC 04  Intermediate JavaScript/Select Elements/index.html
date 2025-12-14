@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Select Elements – User Input</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+
+        input {
+            padding: 6px;
+            width: 300px;
+            margin-bottom: 10px;
+        }
+
+        button {
+            padding: 8px 15px;
+            cursor: pointer;
+        }
+
+        .box {
+            margin-top: 20px;
+            padding: 10px;
+            border: 1px solid #ccc;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>User Input</h2>
+
+    <!-- User inputs -->
+    <label>Enter ID text:</label><br>
+    <input type="text" id="idText" placeholder="Domain Preference"><br>
+
+    <label>Enter Class text:</label><br>
+    <input type="text" id="classText" placeholder="Education"><br>
+
+    <label>Enter List Items (comma separated):</label><br>
+    <input type="text" id="listItems" placeholder="Item-1, Item-2, Item-3"><br><br>
+
+    <button onclick="createAndSelect()">Submit</button>
+
+    <hr>
+
+    <!-- Created elements -->
+    <div id="content"></div>
+
+    <hr>
+
+    <!-- Output -->
+    <h3>Selected Output</h3>
+    <p id="out1"></p>
+    <p id="out2"></p>
+    <p id="out3"></p>
+
+    <script>
+        function createAndSelect() {
+
+            const idText = document.getElementById("idText").value;
+            const classText = document.getElementById("classText").value;
+            const items = document.getElementById("listItems").value.split(",");
+
+            const content = document.getElementById("content");
+            content.innerHTML = "";
+
+            // Create ID element
+            const h1Id = document.createElement("h1");
+            h1Id.id = "domainPreference";
+            h1Id.innerText = idText;
+            content.appendChild(h1Id);
+
+            // Create Class element
+            const h1Class = document.createElement("h1");
+            h1Class.className = "education";
+            h1Class.innerText = classText;
+            content.appendChild(h1Class);
+
+            // Create list
+            const ul = document.createElement("ul");
+            items.forEach(item => {
+                const li = document.createElement("li");
+                li.innerText = item.trim();
+                ul.appendChild(li);
+            });
+            content.appendChild(ul);
+
+            // ---- Selection ----
+            document.getElementById("out1").innerText =
+                "Selected by ID: " +
+                document.getElementById("domainPreference").innerText;
+
+            document.getElementById("out2").innerText =
+                "Selected by Class: " +
+                document.querySelector(".education").innerText;
+
+            let liText = "";
+            document.querySelectorAll("li").forEach(li => {
+                liText += li.innerText + " ";
+            });
+
+            document.getElementById("out3").innerText =
+                "All <li> items: " + liText;
+        }
+    </script>
+
+</body>
+</html>
